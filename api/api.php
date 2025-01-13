@@ -23,6 +23,17 @@
             file_put_contents("../secondaryfiles/". $_POST['nome_luz'] . "/hora.txt", "$_POST[hora]");
             file_put_contents("../secondaryfiles/". $_POST['nome_luz'] . "/nome.txt", "$_POST[nome_luz]");
             file_put_contents("../secondaryfiles/". $_POST['nome_luz'] . "/log.txt", "$_POST[hora];$_POST[valor_luz]"."\n", FILE_APPEND);
+        
+            file_put_contents("../secondaryfiles/". $_POST['nome_fum'] . "/valor.txt", "$_POST[valor_fum]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_fum'] . "/hora.txt", "$_POST[hora]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_fum'] . "/nome.txt", "$_POST[nome_fum]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_fum'] . "/log.txt", "$_POST[hora];$_POST[valor_fum]"."\n", FILE_APPEND);
+
+            file_put_contents("../secondaryfiles/". $_POST['nome_vent'] . "/valor.txt", "$_POST[valor_vent]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_vent'] . "/hora.txt", "$_POST[hora]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_vent'] . "/nome.txt", "$_POST[nome_vent]");
+            file_put_contents("../secondaryfiles/". $_POST['nome_vent'] . "/log.txt", "$_POST[hora];$_POST[valor_vent]"."\n", FILE_APPEND);
+
         } else {
             http_response_code(400);
             echo('{"erro":"Os parametros recebidos não são validos"}'.PHP_EOL);
@@ -30,8 +41,31 @@
         }
     } elseif ($_SERVER['REQUEST_METHOD'] == 'GET') {
         //echo "Recebido GET";
-        if (isset($_GET["nome"]) && $_GET["nome"] == "temperatura") {
-            echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+        if (isset($_GET["nome"])) {
+            switch($_GET["nome"]) {
+                case "temperatura": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                case "humidade": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                case "movimento": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                case "luz": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                case "fumo": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                case "vento": 
+                    echo file_get_contents("../secondaryfiles/".$_GET["nome"]."/valor.txt");
+                    break;
+                default:
+                    http_response_code(400);
+                    echo('{"erro": "Parametros do GET não reconhecidos"}');
+                    break;
+            }
         }else {
             http_response_code(400);
             echo('{"erro": "faltam parametros no GET"}');

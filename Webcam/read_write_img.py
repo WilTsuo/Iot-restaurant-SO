@@ -9,22 +9,20 @@ if key == 's': #Original
     cv2.waitKey(500)#Original
     ret, image = camera.read()#Original
     print("\nResultado da Camera=" + str(ret))#Original
-    cv2.imwrite('webcam_foto.png', image)#Original
+    cv2.imwrite('Projeto/img/webcam_output/webcam_foto.png', image)#Original
     print("\nFoto tirada com sucesso!!!") #Custom
     camera.release()#Original
 else:
     print("Foto não foi tirada!")
     
-    
-    
 #Transforma em cinza
 print("\nA converter imagem!!!") #Custom
-img = cv2.imread('webcam_foto.png',0) #Original
+img = cv2.imread('Projeto/img/webcam_output/webcam_foto.png',0) #Original
 print("Prima [S] para converter em cinzento ou outra tecla para manter como está:") #custom
 
 key = input("Insira a sua resposta: ")
 if key == 's': #Original
-    cv2.imwrite('webcam_foto_gray.png',img) #Original
+    cv2.imwrite('Projeto/img/webcam_output/webcam_foto_gray.png',img) #Original
     print("\nImagem convertida com sucesso!!!!") #Custom
 else:
     print("A manter o tipo de imagem original!") #Custom

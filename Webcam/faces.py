@@ -10,7 +10,7 @@ try:
         print("Prima CTRL+C na linha de comando para terminar o programa")
         fa=crop_faces()
         print("A gravar a imagem faces.jpg")
-        cv2.imwrite("face.png", fa)
+        cv2.imwrite("Projeto/img/webcam_output/face.png", fa)
         print("A aguardar 5 segundos até nova captura ou CTRL+C para terminar")
         time.sleep(5)
 except KeyboardInterrupt:
