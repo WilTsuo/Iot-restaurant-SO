@@ -17,9 +17,9 @@ try:
     print("Prima CTRL + C para terminar")
     while True:
         resposta = get(url2)
-        print("\n\nMovimento: ",float(resposta.text))
+        print("\n\nMovimento: ",(resposta.text))
         if (resposta.status_code == 200):
-            if(float(resposta.text) == "true"):
+            if(resposta.text.lower() == "true"):
                 print("A capturar image")
                 print("--------------------")
                 ret, image = camera.read()
