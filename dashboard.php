@@ -185,7 +185,7 @@
                 echo "<img src='$webcamImage?id=" . time() . "' style='max-width: auto; max-height: 150px;'>";
               ?>
             </div>
-            <p class="mt-3"><b>Atualização:</b><br><?php echo date('d/m/Y H:i:s'); ?></p>
+            <p class="mt-3"><b>Atualização:</b><br><?php echo gmdate('d/m/Y H:i:s'); ?></p>
           </div>
         </div>
       </div>
