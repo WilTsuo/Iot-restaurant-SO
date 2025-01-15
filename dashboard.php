@@ -178,7 +178,7 @@
             <div class="d-flex justify-content-center">
               <!-- Informações do Webcam -->
               <?php 
-                $webcamImage = 'img/webcam_output/webcam.png';
+                $webcamImage = 'Webcam/webcam_output/webcam.png';
                 if (!file_exists($webcamImage)) {
                   $webcamImage = 'https://img.icons8.com/?size=100&id=7wadYcIlEvLK&format=png&color=000000';
                 }

@@ -25,8 +25,8 @@ try:
                 ret, image = camera.read()
                 print("Resulatado da Camera" + str(ret))
                 print("A gravar imagem em disco")
-                cv2.imwrite("Projeto/img/webcam_output/webcam.png", image)
-                file = {'imagem': open('Projeto/img/webcam_output/webcam.png', 'rb')}
+                cv2.imwrite("Projeto/Webcam/webcam_output/webcam.png", image)
+                file = {'imagem': open('Projeto/Webcam/webcam_output/webcam.png', 'rb')}
                 send_file(file)
         print("Proxima captura de imagem dentro de " + str(delay/1000) + " segundos")
         cv2.waitKey(delay)
